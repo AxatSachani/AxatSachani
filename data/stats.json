@@ -1,10 +1,10 @@
 {
  "demo": false,
- "generated_at": "2026-12-24T16:47:04Z",
+ "generated_at": "2026-12-24T16:51:37Z",
  "login": "AxatSachani",
  "name": "Akshat Sachani",
  "totals": {
-  "commits_all": 1590,
+  "commits_all": 1591,
   "prs": 207,
   "merged": 173,
   "reviews": 2,
@@ -12,7 +12,7 @@
   "stars": 16,
   "repos": 36,
   "followers": 4,
-  "contribs_year": 964,
+  "contribs_year": 965,
   "contributed_to": 16
  },
  "streak": {
@@ -28,7 +28,7 @@
   121,
   179,
   178,
-  126,
+  127,
   83,
   179,
   98
@@ -1613,7 +1613,7 @@
    },
    {
     "date": "2026-12-24",
-    "count": 4
+    "count": 5
    }
   ]
  ],
@@ -1640,7 +1640,7 @@
   34,
   20,
   39,
-  72,
+  73,
   53
  ],
  "punch": [
@@ -1745,7 +1745,7 @@
    0,
    0,
    1,
-   6,
+   7,
    8
   ],
   [
@@ -1827,7 +1827,7 @@
    0
   ]
  ],
- "last_commit": "2026-12-24T16:46:32Z",
+ "last_commit": "2026-12-24T16:50:45Z",
  "focus": [
   {
    "name": "solar-radar",
@@ -1848,7 +1848,7 @@
    "private": false,
    "lang": "Python",
    "color": "#3572A5",
-   "commits": 18
+   "commits": 19
   },
   {
    "name": "under-candle",
@@ -1940,6 +1940,133 @@
    "color": "#f1e05a"
   }
  ],
+ "oss": {
+  "undercandle": {
+   "stars": 0,
+   "forks": 0,
+   "pushed": "2026-12-24T14:24:52Z",
+   "url": "https://github.com/AxatSachani/under-candle",
+   "license": "Apache-2.0",
+   "lang": "TypeScript",
+   "color": "#3178c6",
+   "commits": 38,
+   "recent": 38,
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    16,
+    0,
+    16,
+    0,
+    0,
+    0,
+    5
+   ]
+  },
+  "lakshya": {
+   "stars": 0,
+   "forks": 0,
+   "pushed": "2026-12-23T16:38:51Z",
+   "url": "https://github.com/AxatSachani/lakshya",
+   "license": "Apache-2.0",
+   "lang": "Svelte",
+   "color": "#ff3e00",
+   "commits": 50,
+   "recent": 4,
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4
+   ]
+  },
+  "solarradar": {
+   "stars": 0,
+   "forks": 0,
+   "pushed": "2026-12-22T11:26:34Z",
+   "url": "https://github.com/AxatSachani/solar-radar",
+   "license": "Apache-2.0",
+   "lang": "TypeScript",
+   "color": "#3178c6",
+   "commits": 95,
+   "recent": 95,
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    55,
+    35,
+    0,
+    0,
+    5
+   ]
+  },
+  "cryptoedge": {
+   "stars": 0,
+   "forks": 0,
+   "pushed": "2026-12-23T15:30:55Z",
+   "url": "https://github.com/AxatSachani/cryptoedge",
+   "license": "Apache-2.0",
+   "lang": "Python",
+   "color": "#3572A5",
+   "commits": 6,
+   "recent": 6,
+   "weeks": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5
+   ]
+  },
+  "parkfolio": {
+   "stars": 0,
+   "forks": 0,
+   "pushed": "2026-12-23T16:29:21Z",
+   "url": "https://github.com/AxatSachani/parkfolio",
+   "license": "Apache-2.0",
+   "lang": "TypeScript",
+   "color": "#3178c6",
+   "commits": 3,
+   "recent": 3,
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3
+   ]
+  }
+ },
  "languages": [
   {
    "name": "TypeScript",
