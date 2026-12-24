@@ -107,6 +107,42 @@ def iso(d):
     return d.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def fetch_oss(now):
+    """Live stats for the open-source projects listed in config.json (stars, commits, 12-week activity)."""
+    items = CFG.get("oss", [])
+    if not items:
+        return {}
+    since = iso(now - timedelta(weeks=12))
+    parts = []
+    for i, o in enumerate(items):
+        parts.append(f'''r{i}: repository(owner:"{LOGIN}", name:"{o["repo"]}"){{
+          stargazerCount forkCount pushedAt url licenseInfo{{ spdxId }} primaryLanguage{{ name color }}
+          defaultBranchRef{{ target{{ ... on Commit{{ recent: history(first:100, since:"{since}"){{ totalCount nodes{{ committedDate }} }} all: history{{ totalCount }} }} }} }}
+        }}''')
+    out = {}
+    try:
+        data = gql("query{" + "\n".join(parts) + "}")
+    except Exception as ex:
+        print("oss query failed:", ex)
+        return {}
+    for i, o in enumerate(items):
+        r = data.get(f"r{i}")
+        if not r:
+            continue
+        t = ((r.get("defaultBranchRef") or {}).get("target") or {})
+        weeks = [0] * 12
+        for c in (t.get("recent") or {}).get("nodes", []):
+            age = (now - datetime.fromisoformat(c["committedDate"].replace("Z", "+00:00"))).days
+            if 0 <= age < 84:
+                weeks[11 - age // 7] += 1
+        lang = r.get("primaryLanguage") or {}
+        out[o["id"]] = {"stars": r["stargazerCount"], "forks": r["forkCount"], "pushed": r["pushedAt"], "url": r["url"],
+                        "license": (r.get("licenseInfo") or {}).get("spdxId"), "lang": lang.get("name"),
+                        "color": lang.get("color") or "#8b949e", "commits": (t.get("all") or {}).get("totalCount", 0),
+                        "recent": (t.get("recent") or {}).get("totalCount", 0), "weeks": weeks}
+    return out
+
+
 def fetch_posts():
     """Latest articles from the RSS feeds in config.json (Medium etc.)."""
     import xml.etree.ElementTree as ET
@@ -289,6 +325,8 @@ def main():
                        "stars": r["stargazerCount"], "forks": r["forkCount"], "fork": r["isFork"],
                        "pushed": r["pushedAt"], "lang": lang.get("name"), "color": lang.get("color") or "#8b949e"})
 
+    stats_oss = fetch_oss(now)
+
     stats = {
         "demo": False,
         "generated_at": iso(now),
@@ -304,7 +342,7 @@ def main():
         "streak": {"current": cur, "longest": longest, "active_days_year": active_year},
         "best_day": best, "weekday": weekday, "calendar": weeks,
         "hours": hours, "punch": punch, "last_commit": iso(last_commit) if last_commit else None,
-        "focus": focus, "pinned": pinned,
+        "focus": focus, "pinned": pinned, "oss": stats_oss,
         "languages": languages[:10], "events": events[:12],
     }
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)

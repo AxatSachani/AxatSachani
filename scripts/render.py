@@ -159,7 +159,7 @@ def hero_svg():
     prods = CFG.get("products", [])
     lines = [([("AKSHAT-OS 2026 · kernel 6.18-backend (tty1)", "#9fbf9f")], False),
              ([("[  OK  ] ", GREEN), ("Mounted /dev/coffee · /dev/focus", "#d7ffd7")], False)]
-    for p in prods:
+    for p in prods + [{"name": "oss", "status": "live", "boot": f"{len(CFG.get('oss', []))} open-source projects"}]:
         st = p.get("status")
         tag = ("[  OK  ] ", GREEN) if st == "live" else (("[ LOCK ] ", CYAN) if st == "invite" else ("[ WAIT ] ", AMBER))
         lines.append(([tag, (f"{p['name'].lower()}.service".ljust(22), "#d7ffd7"), (p.get("boot", ""), "#6f9f7f")], False))
@@ -269,7 +269,7 @@ def achievements():
         ("◆", "FOUNDER", True, "MoonlightDevs · DomainDock"),
         ("⇡", "FIRST MERGE", T["merged"] >= 1, "1+ merged PR"),
         ("⇶", "PR MACHINE", T["prs"] >= 50, "50+ pull requests"),
-        ("◎", "CODE CRITIC", T["reviews"] >= 25, "25+ reviews"),
+        ("◎", "OPEN SOURCER", len(CFG.get("oss", [])) >= 5, "5+ open-source projects"),
         ("7", "WEEK STREAK", S["streak"]["longest"] >= 7, "7-day streak"),
         ("30", "IRON STREAK", S["streak"]["longest"] >= 30, "30-day streak"),
         ("☾", "NIGHT OWL", night > .3, "30%+ commits after 10pm"),
@@ -484,7 +484,7 @@ def arch_svg():
             col = GREEN if i % 3 else AMBER
             pk.append(f'<circle r="3.5" fill="{col}" filter="url(#glow)"><animateMotion dur="{dur:.2f}s" begin="{(i*.37 + k*dur/2):.2f}s" repeatCount="indefinite" path="{d}"/></circle>')
     rps = T["contribs_year"]
-    head = (fig(40, 54, "FIG. 08 — REFERENCE ARCHITECTURE", "the shape most of my systems take")
+    head = (fig(40, 54, "FIG. 09 — REFERENCE ARCHITECTURE", "the shape most of my systems take")
             + f'<text x="740" y="70" fill="{BLUE}" font-size="11" letter-spacing="2">SERVICES</text><text x="990" y="70" fill="{BLUE}" font-size="11" letter-spacing="2">DATA + MESSAGING</text>')
     meter = (f'<rect x="40" y="350" width="630" height="96" fill="{TERM}" stroke="{GREEN}" stroke-opacity=".4" rx="6"/>'
              f'<text x="56" y="376" fill="#6f9f7f" font-size="12">$ watch -n 3h throughput</text>'
@@ -532,7 +532,7 @@ def data_uri(path):
     full = os.path.join(ROOT, path)
     if not os.path.exists(full):
         return None
-    mime = "image/png" if path.endswith(".png") else "image/svg+xml"
+    mime = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg"}.get(path.rsplit(".", 1)[-1], "image/svg+xml")
     return f"data:{mime};base64," + base64.b64encode(open(full, "rb").read()).decode()
 
 
@@ -757,7 +757,7 @@ def pulse_svg():
             ("LAST 30 DAYS", fmt(sum(counts)), f"{sum(counts)/30:.1f} per day on average", GREEN),
             ("ACTIVE DAYS", f"{active}/30", "days with a contribution", AMBER),
             ("LAST COMMIT", ago(lc) if lc else "—", "most recent commit I authored", PINK)]
-    parts = [paper(W, H), fig(40, 54, "FIG. 07 — PULSE · LAST 30 DAYS", "what I shipped recently — real contribution data, refreshed every 3 hours")]
+    parts = [paper(W, H), fig(40, 54, "FIG. 08 — PULSE · LAST 30 DAYS", "what I shipped recently — real contribution data, refreshed every 3 hours")]
     kw = (W - 80 - 4 * 16) / 5
     for i, (lab, val, sub, col) in enumerate(kpis):
         x = 40 + i * (kw + 16)
@@ -848,7 +848,7 @@ def guestbook_svg():
         lines.append(([("guestbook.log is empty — ", AMBER), ("be the first developer to sign it.", "#ffffff")], False))
     clips, body, tend, yend = typed(lines, x + 20, y + 56, 32, 14, start=.5, cps=40, prefix="g")
     body += cursor(x + 20, yend, 14, tend)
-    head = (fig(40, 54, "FIG. 10 — GUESTBOOK", None)
+    head = (fig(40, 54, "FIG. 11 — GUESTBOOK", None)
             + f'<text x="{W-40}" y="54" fill="{AMBER}" font-size="13" text-anchor="end">SIGNED BY {GB.get("total", 0)} DEVELOPER{"S" if GB.get("total", 0) != 1 else ""}</text>'
             + f'<text x="{x}" y="{H-62}" fill="{LINE}" font-size="12.5">HOW IT WORKS  <tspan fill="{BLUE}">click </tspan><tspan fill="{GREEN}">SIGN THE GUESTBOOK</tspan><tspan fill="{BLUE}"> below → GitHub opens a pre-filled issue → press Submit.</tspan></text>'
             + f'<text x="{x}" y="{H-40}" fill="{BLUE}" font-size="12.5">A GitHub Action reads it, adds your name + message to this log, replies to thank you and closes the issue — about a minute, end to end.</text>')
@@ -881,13 +881,78 @@ def update_readme():
     open(path, "w").write(md)
 
 
+# ======================================================================  07. OPEN-SOURCE SHOWCASE CARDS
+def oss_card_svg(o):
+    W, H = 1200, 400
+    st = (S.get("oss") or {}).get(o["id"], {})
+    b = [paper(W, H)]
+    uri = data_uri(o["logo"])
+    b.append(f'<rect x="40" y="40" width="76" height="76" rx="16" fill="{BG2}" stroke="{LINE}" stroke-opacity=".5"/>')
+    if uri:
+        b.append(f'<clipPath id="lg"><rect x="46" y="46" width="64" height="64" rx="12"/></clipPath>'
+                 f'<image href="{uri}" x="46" y="46" width="64" height="64" clip-path="url(#lg)" preserveAspectRatio="xMidYMid meet"/>')
+    b.append(f'<text x="136" y="78" fill="{LINE}" font-size="30" font-weight="800" style="{SANS}">{e(o["name"])}</text>')
+    x = 138
+    for txt, col in [("OPEN SOURCE", GREEN), (st.get("license") or "Apache-2.0", BLUE), ("SELF-HOSTED", CYAN)]:
+        g, w = pill(x, 106, txt, col); b.append(g); x += w + 8
+    b.append(f'<text x="40" y="154" fill="{LINE}" font-size="17" font-weight="700" style="{SANS}">{e(o["tagline"])}</text>')
+    for i, l in enumerate(wrap(o["desc"], 80)[:3]):
+        b.append(f'<text x="40" y="{180 + i*18}" fill="{BLUE}" font-size="12">{e(l)}</text>')
+    for i, f in enumerate(o.get("features", [])[:4]):
+        fx, fy = 40 + (i % 2) * 300, 252 + (i // 2) * 24
+        b.append(f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="{.4+i*.15:.2f}s" dur=".4s" fill="freeze"/>'
+                 f'<text x="{fx}" y="{fy}" fill="{GREEN}" font-size="12">▸</text><text x="{fx+16}" y="{fy}" fill="{LINE}" font-size="12">{e(f)}</text></g>')
+    tx = 40
+    for t in o.get("tags", []):
+        g, w = pill(tx, 306, t, LINE, fs=10, fill_op=.05)
+        if tx + w > 640: break
+        b.append(g); tx += w + 8
+    # live repo stats
+    ys = 364
+    if st:
+        pushed = ago(st["pushed"]) if st.get("pushed") else "—"
+        b.append(f'<text x="40" y="{ys}" fill="{AMBER}" font-size="12.5">★ {st.get("stars", 0)}</text>'
+                 f'<text x="90" y="{ys}" fill="{BLUE}" font-size="12.5">⑂ {st.get("forks", 0)}</text>'
+                 f'<text x="140" y="{ys}" fill="{LINE}" font-size="12.5">{fmt(st.get("commits", 0))} commits</text>'
+                 f'<text x="262" y="{ys}" fill="{BLUE}" font-size="12.5">pushed {pushed}</text>')
+        wk = st.get("weeks") or [0] * 12
+        mx = max(wk + [1])
+        sx = 470
+        b.append(f'<text x="{sx}" y="{ys-28}" fill="{BLUE}" font-size="9" letter-spacing="1">COMMITS · 12 WEEKS</text>')
+        for i, v in enumerate(wk):
+            h = 2 + (v / mx) * 22
+            col = GREEN if v and v >= mx * .6 else (CYAN if v else DIM)
+            b.append(f'<g transform="translate(0 {ys+2})"><g transform="scale(1 0)"><animateTransform attributeName="transform" type="scale" from="1 0" to="1 1" begin="{.6+i*.05:.2f}s" dur=".5s" fill="freeze"/>'
+                     f'<rect x="{sx + i*14}" y="{-h:.1f}" width="10" height="{h:.1f}" fill="{col}"/></g></g>')
+    else:
+        b.append(f'<text x="40" y="{ys}" fill="{BLUE}" font-size="12">repository stats appear on the next sync</text>')
+    # browser-window screenshot
+    bx, by, bw, bh = 676, 40, 488, 320
+    shot = data_uri(o["screen"].replace(".jpg", ".jpg")) if o.get("screen") else None
+    if shot and shot.startswith("data:image/png") and o["screen"].endswith(".jpg"):
+        shot = shot.replace("data:image/png", "data:image/jpeg", 1)
+    b.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="10" fill="#0b1220" stroke="{LINE}" stroke-opacity=".45"/>'
+             f'<circle cx="{bx+16}" cy="{by+14}" r="4.5" fill="#ff5f56"/><circle cx="{bx+31}" cy="{by+14}" r="4.5" fill="#ffbd2e"/><circle cx="{bx+46}" cy="{by+14}" r="4.5" fill="#27c93f"/>'
+             f'<rect x="{bx+64}" y="{by+6}" width="{bw-80}" height="16" rx="8" fill="#ffffff" fill-opacity=".06"/>'
+             f'<text x="{bx+bw/2+8}" y="{by+18}" fill="{BLUE}" font-size="10" text-anchor="middle">github.com/{e(CFG["login"])}/{e(o["repo"])}</text>')
+    if shot:
+        b.append(f'<clipPath id="sc"><rect x="{bx+1}" y="{by+28}" width="{bw-2}" height="{bh-29}" rx="0"/></clipPath>'
+                 f'<g clip-path="url(#sc)"><image href="{shot}" x="{bx+1}" y="{by+28}" width="{bw-2}" height="{bh-29}" preserveAspectRatio="xMidYMin slice"/>'
+                 f'<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+                 f'<rect x="{bx-200}" y="{by+28}" width="160" height="{bh}" fill="url(#gl)" transform="skewX(-20)"><animate attributeName="x" values="{bx-200};{bx+bw+200};{bx+bw+200}" keyTimes="0;.35;1" dur="7s" begin="1.5s" repeatCount="indefinite"/></rect></g>')
+    b.append(f'<text x="{bx+bw}" y="{ys+10}" fill="{GREEN}" font-size="11.5" text-anchor="end">view source on GitHub →</text>')
+    write(f"oss-{o['id']}.svg", svg(W, H, "".join(b)))
+
+
 if __name__ == "__main__":
     hero_svg(); telemetry_svg(); skyline_svg(); clock_svg(); punchcard_svg(); bom_svg(); arch_svg(); pulse_svg(); guestbook_svg(); footer_svg()
     for p in CFG.get("products", []):
         product_card_svg(p)
-    keep = {f"product-{p['id']}.svg" for p in CFG.get("products", [])}
+    for o in CFG.get("oss", []):
+        oss_card_svg(o)
+    keep = {f"product-{p['id']}.svg" for p in CFG.get("products", [])} | {f"oss-{o['id']}.svg" for o in CFG.get("oss", [])}
     for f in os.listdir(OUT):  # drop panels that no longer exist
-        if (f.startswith(("product-", "repo-")) and f not in keep) or f == "activity.svg":
+        if (f.startswith(("product-", "repo-", "oss-")) and f not in keep) or f == "activity.svg":
             os.remove(os.path.join(OUT, f))
     update_readme()
     print("rendered:", ", ".join(sorted(os.listdir(OUT))))
