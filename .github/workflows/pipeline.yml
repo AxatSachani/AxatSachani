@@ -29,6 +29,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # always start from the newest commit, not the one that triggered the run
 
       - name: Guestbook — register visitor
         id: gb
@@ -53,7 +55,9 @@ jobs:
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "chore(telemetry): sync $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
           for i in 1 2 3; do
-            git pull --rebase origin main && git push && exit 0
+            # generated files from this run win any conflict with an older sync
+            git pull --rebase -X theirs origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true
             echo "push raced with another commit, retrying ($i)"; sleep $((i * 5))
           done
           exit 1
