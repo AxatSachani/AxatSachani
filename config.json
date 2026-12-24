@@ -76,39 +76,6 @@
         "Semantic search",
         "AI verification"
       ]
-    },
-    {
-      "id": "lakshya",
-      "name": "Lakshya",
-      "url": "mailto:axat.sachani@gmail.com?subject=Lakshya%20access%20request",
-      "glyph": "target",
-      "role": "INVITE ONLY",
-      "status": "invite",
-      "boot": "live F&O terminal",
-      "tagline": "Real-time F&O trading terminal for Indian markets.",
-      "desc": "Live NSE & BSE market intelligence across index and stock F&O, sectors and equities: streaming option chains, OI flow, max pain, IV term structure, sector rotation and market breadth, turned into ranked trade ideas with Telegram alerts and Angel One execution.",
-      "tags": [
-        "Live NSE/BSE data",
-        "Index & stock F&O",
-        "Options analytics",
-        "Angel One"
-      ]
-    },
-    {
-      "id": "solarradar",
-      "name": "SolarRadar",
-      "url": "",
-      "glyph": "sun",
-      "role": "OPEN SOURCE",
-      "status": "building",
-      "boot": "aurora forecasts",
-      "tagline": "Live space-weather & aurora forecasts.",
-      "desc": "An open-source dashboard for real-time solar activity and aurora forecasts powered by NOAA data, with per-city aurora alerts.",
-      "tags": [
-        "Open source",
-        "NOAA data",
-        "Real-time"
-      ]
     }
   ],
   "stack": [
@@ -142,5 +109,118 @@
     ]
   ],
   "guestbook_prefix": "sign:",
-  "guestbook_keep": 20
+  "guestbook_keep": 20,
+  "oss": [
+    {
+      "id": "undercandle",
+      "name": "Undercandle",
+      "repo": "under-candle",
+      "logo": "assets/logos/undercandle.png",
+      "screen": "assets/screen-undercandle.jpg",
+      "boot": "order-flow terminal",
+      "tagline": "Open-source order flow terminal for Bitcoin futures.",
+      "desc": "Records every trade and the full order book of the Binance BTCUSDT perpetual and shows what happens inside each candle: who was aggressive at each price, where liquidity rested and when one side gave up.",
+      "features": [
+        "Footprint charts, imbalances & POC",
+        "Liquidity heatmap & depth ladder",
+        "Absorption, sweep & trap signals",
+        "Tick-by-tick replay & backtests"
+      ],
+      "tags": [
+        "Next.js",
+        "FastAPI",
+        "ClickHouse",
+        "Postgres",
+        "Redis"
+      ]
+    },
+    {
+      "id": "lakshya",
+      "name": "Lakshya",
+      "repo": "lakshya",
+      "logo": "assets/logos/lakshya.png",
+      "screen": "assets/screen-lakshya.jpg",
+      "boot": "live F&O terminal",
+      "tagline": "Real-time F&O trading terminal for Indian markets.",
+      "desc": "Live NSE & BSE market intelligence across index and stock F&O, sectors and equities: streaming option chains, OI flow, max pain, IV and market breadth, turned into ranked CE/PE trade ideas with outcome tracking.",
+      "features": [
+        "Live option chain with Greeks & OI",
+        "Multi-timeframe CE/PE trade ideas",
+        "Max pain, PCR, OI build-up & breadth",
+        "Risk-reward calculator & analytics"
+      ],
+      "tags": [
+        "SvelteKit",
+        "Node.js",
+        "Angel One SmartAPI",
+        "NIFTY · BANKNIFTY · SENSEX"
+      ]
+    },
+    {
+      "id": "solarradar",
+      "name": "SolarRadar",
+      "repo": "solar-radar",
+      "logo": "assets/logos/solarradar.png",
+      "screen": "assets/screen-solarradar.jpg",
+      "boot": "aurora forecasts",
+      "tagline": "Will you see the northern lights tonight?",
+      "desc": "Reads the Sun, the solar wind and Earth's magnetic field in real time and answers for your sky: live aurora odds, the best hours in the next three nights, clearer skies within a drive, and alerts.",
+      "features": [
+        "Live aurora odds for your location",
+        "Kp, solar wind, storm & CME warnings",
+        "3-night planner with cloud cover",
+        "122 city pages & live share cards"
+      ],
+      "tags": [
+        "Next.js",
+        "Go",
+        "NOAA · NASA data",
+        "PWA"
+      ]
+    },
+    {
+      "id": "cryptoedge",
+      "name": "CryptoEdge",
+      "repo": "cryptoedge",
+      "logo": "assets/logos/cryptoedge.png",
+      "screen": "assets/screen-cryptoedge.jpg",
+      "boot": "futures calculator",
+      "tagline": "Crypto futures calculator & private trading journal.",
+      "desc": "Know your margin, fees, funding, break-even, liquidation and risk-reward before you enter a leveraged trade, and journal every trade you take. It never asks for exchange keys and never places orders.",
+      "features": [
+        "Futures P&L, ROI & R:R per target",
+        "Risk-based position size calculator",
+        "Break-even & liquidation estimates",
+        "Per-user trade journal, local FX"
+      ],
+      "tags": [
+        "FastAPI",
+        "React 19",
+        "SQLite",
+        "Docker"
+      ]
+    },
+    {
+      "id": "parkfolio",
+      "name": "Parkfolio",
+      "repo": "parkfolio",
+      "logo": "assets/logos/parkfolio.png",
+      "screen": "assets/screen-parkfolio.jpg",
+      "boot": "domain portfolio",
+      "tagline": "Self-hosted for-sale pages for your domain portfolio.",
+      "desc": "Gives every parked domain a fast landing page on Cloudflare Pages, counts visitors without cookies and collects buyer offers in one inbox, with no marketplace commission and no third-party trackers.",
+      "features": [
+        "6 themed for-sale landing pages",
+        "One-click Cloudflare Pages publish",
+        "Cookie-free visitor analytics",
+        "Buyer inquiry inbox & spam filter"
+      ],
+      "tags": [
+        "Next.js 16",
+        "PostgreSQL",
+        "Redis · BullMQ",
+        "Cloudflare"
+      ]
+    }
+  ]
 }

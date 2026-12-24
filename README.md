@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=2600&pause=900&color=39FF14&center=true&vCenter=true&width=820&lines=%3E+founder+of+MoonlightDevs+%26+DomainDock.;%3E+this+README+rebuilds+itself+every+3+hours.;%3E+every+chart+below+is+live+data+from+the+GitHub+API.;%3E+backend+%C2%B7+APIs+%C2%B7+AI+dev+tools+%C2%B7+trading+systems." alt="typing intro"/>
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=2600&pause=900&color=39FF14&center=true&vCenter=true&width=820&lines=%3E+founder+of+MoonlightDevs+%26+DomainDock.;%3E+this+README+rebuilds+itself+every+3+hours.;%3E+every+chart+below+is+live+data+from+the+GitHub+API.;%3E+5+open-source+projects+%C2%B7+trading+%C2%B7+market+data+%C2%B7+infra." alt="typing intro"/>
 </p>
 
 <p align="center">
@@ -32,7 +32,8 @@
       everybody depends on: APIs, data models, auth & role-based access, payment
       flows, real-time pipelines, and the database migrations that hold it together.
       Founder of MoonlightDevs (a product studio) and DomainDock (free custom
-      domains with HTTPS). Also building Lakshya, a real-time F&O trading terminal.
+      domains with HTTPS). Ships open source: Undercandle, Lakshya, SolarRadar,
+      CryptoEdge and Parkfolio — real-time market, trading and data tools.
 
   OPTIONS
       --runtime    Node.js · NestJS · Express · TypeScript · Python
@@ -78,25 +79,35 @@
   <a href="https://digitalweb.host"><img src="./generated/product-domaindock.svg" width="49%" alt="DomainDock — founder — free custom domains with HTTPS"/></a>
   <a href="https://diffnix.com"><img src="./generated/product-diffnix.svg" width="49%" alt="Diffnix — AI code review"/></a>
   <a href="https://faqvault.com"><img src="./generated/product-faqvault.svg" width="49%" alt="FaqVault — verified answers"/></a>
-  <a href="mailto:axat.sachani@gmail.com?subject=Lakshya%20access%20request"><img src="./generated/product-lakshya.svg" width="49%" alt="Lakshya — invite-only F&amp;O trading terminal"/></a>
-  <img src="./generated/product-solarradar.svg" width="49%" alt="SolarRadar — under construction"/>
 </p>
 
 <sub>● ONLINE status and the uptime bars are real — the pipeline pings every product on each run and keeps 7 days of history. Click a card to open the product.</sub>
 
-### `07` &nbsp;PULSE · LAST 30 DAYS
+### `07` &nbsp;OPEN SOURCE
+
+<p align="center">
+  <a href="https://github.com/AxatSachani/under-candle"><img src="./generated/oss-undercandle.svg" width="100%" alt="Undercandle — open-source order flow terminal for Bitcoin futures: footprint charts, liquidity heatmap, depth ladder, order flow signals, replay and backtests"/></a>
+  <a href="https://github.com/AxatSachani/lakshya"><img src="./generated/oss-lakshya.svg" width="100%" alt="Lakshya — real-time F&amp;O trading terminal for Indian markets: NIFTY, BANKNIFTY and SENSEX option chain, OI, max pain and CE/PE trade ideas on Angel One SmartAPI"/></a>
+  <a href="https://github.com/AxatSachani/solar-radar"><img src="./generated/oss-solarradar.svg" width="100%" alt="SolarRadar — self-hosted northern lights and aurora forecast dashboard with live Kp index, solar wind and storm warnings"/></a>
+  <a href="https://github.com/AxatSachani/cryptoedge"><img src="./generated/oss-cryptoedge.svg" width="100%" alt="CryptoEdge — self-hosted crypto futures calculator, position size calculator and trading journal"/></a>
+  <a href="https://github.com/AxatSachani/parkfolio"><img src="./generated/oss-parkfolio.svg" width="100%" alt="Parkfolio — self-hosted domain portfolio manager with for-sale landing pages, privacy-friendly analytics and buyer inquiries"/></a>
+</p>
+
+<sub>All Apache-2.0 and self-hosted. Stars, commit counts and the 12-week activity bars are pulled live from each repository on every sync. Click a card to open the repo.</sub>
+
+### `08` &nbsp;PULSE · LAST 30 DAYS
 
 <p align="center">
   <img src="./generated/pulse.svg" alt="Last 30 days of contributions, this week vs last week, and which repos the commits went to" width="100%"/>
 </p>
 
-### `08` &nbsp;REFERENCE ARCHITECTURE
+### `09` &nbsp;REFERENCE ARCHITECTURE
 
 <p align="center">
   <img src="./generated/architecture.svg" alt="Reference architecture with live request packets and throughput meter" width="100%"/>
 </p>
 
-### `09` &nbsp;WRITING
+### `10` &nbsp;WRITING
 
 <!-- BLOG-POST-LIST:START -->
 - **[Redis Deployments Unveiled: Practical Case Studies](https://medium.com/learn-to-earn/redis-deployments-unveiled-practical-case-studies-0c6f11eceaad)**  
@@ -115,7 +126,7 @@
 
 <sub>Latest articles from <a href="https://medium.com/@codeminer">Medium</a>, synced automatically.</sub>
 
-### `10` &nbsp;GUESTBOOK
+### `11` &nbsp;GUESTBOOK
 
 <p align="center">
   <img src="./generated/guestbook.svg" alt="Guestbook — developers who signed this profile" width="100%"/>
@@ -127,7 +138,7 @@
   </a>
 </p>
 
-### `11` &nbsp;CONTACT
+### `12` &nbsp;CONTACT
 
 <p align="center">
   <a href="mailto:axat.sachani@gmail.com"><img src="https://img.shields.io/badge/-Email-061633?style=flat-square&logo=gmail&logoColor=ff6ad5" alt="Email"/></a>
